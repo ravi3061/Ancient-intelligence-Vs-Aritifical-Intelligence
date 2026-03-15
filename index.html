@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient vs AI Medicine — Interactive E-Learning Platform</title>
+  <meta name="description" content="Explore medicine from ancient Ayurveda to modern AI diagnostics. Interactive modules, quizzes, and certificates await!">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TOP NAVIGATION ===== -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-brand">
+    <span>🧬</span>
+    <span>MedLearn</span>
+  </div>
+  <div class="nav-progress-wrap">
+    <div class="nav-progress-bar">
+      <div class="nav-progress-fill" id="globalProgress"></div>
+    </div>
+    <div class="nav-progress-text" id="globalProgressText">0% Complete</div>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+    <div class="nav-user section-hidden" id="navUser">
+      <div class="nav-user-avatar" id="navAvatar">?</div>
+      <span id="navUserName"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="sectionHero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+    <div class="hero-badge">
+      <span>🌿</span> Ancient Wisdom meets 🤖 Modern AI
+    </div>
+    <h1>Ancient vs AI Medicine</h1>
+    <p class="hero-subtitle">Journey through 5000 years of healing — from sacred Ayurvedic texts to neural networks diagnosing disease</p>
+    <div class="hero-form">
+      <label for="learnerName">👋 What's your name, explorer?</label>
+      <input type="text" class="hero-input" id="learnerName" placeholder="Enter your name..." maxlength="40" autocomplete="name">
+      <button class="hero-btn" id="startBtn" disabled>
+        <span>🚀</span> Start Your Journey
+      </button>
+    </div>
+    <div class="hero-stats" data-aos="fade-up" data-aos-delay="300">
+      <div class="hero-stat">
+        <div class="hero-stat-num">10</div>
+        <div class="hero-stat-label">Lessons</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">30</div>
+        <div class="hero-stat-label">Quiz Questions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Award Tiers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANCIENT MODULE ===== -->
+<section class="module-section section-hidden" id="sectionAncient">
+  <div class="container">
+    <div class="module-header" data-aos="fade-up">
+      <div class="module-icon">🌿</div>
+      <h2 class="text-gradient-ancient">Module 1: Ancient Intelligence</h2>
+      <p>Discover the genius of ancient healers who built the foundations of medicine thousands of years ago</p>
+    </div>
+    <div class="module-progress" id="ancientProgress"></div>
+    <div id="ancientContent"></div>
+    <div class="content-nav">
+      <button class="btn btn-outline" id="ancientPrev" disabled>← Previous</button>
+      <button class="btn btn-green" id="ancientNext">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANCIENT QUIZ ===== -->
+<section class="module-section section-hidden" id="sectionAncientQuiz">
+  <div class="container">
+    <div class="module-header" data-aos="fade-up">
+      <div class="module-icon">📝</div>
+      <h2 class="text-gradient-ancient">Ancient Medicine Quiz</h2>
+      <p>Test what you've learned about ancient healing traditions!</p>
+    </div>
+    <div class="quiz-container" id="ancientQuizContainer"></div>
+  </div>
+</section>
+
+<!-- ===== MODERN MODULE ===== -->
+<section class="module-section section-hidden" id="sectionModern">
+  <div class="container">
+    <div class="module-header" data-aos="fade-up">
+      <div class="module-icon">🤖</div>
+      <h2 class="text-gradient-modern">Module 2: AI Revolution</h2>
+      <p>Explore how artificial intelligence is transforming healthcare in ways never imagined</p>
+    </div>
+    <div class="module-progress" id="modernProgress"></div>
+    <div id="modernContent"></div>
+    <div class="content-nav">
+      <button class="btn btn-outline" id="modernPrev" disabled>← Previous</button>
+      <button class="btn btn-primary" id="modernNext">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODERN QUIZ ===== -->
+<section class="module-section section-hidden" id="sectionModernQuiz">
+  <div class="container">
+    <div class="module-header" data-aos="fade-up">
+      <div class="module-icon">📝</div>
+      <h2 class="text-gradient-modern">AI Medicine Quiz</h2>
+      <p>Test your knowledge of modern AI in healthcare!</p>
+    </div>
+    <div class="quiz-container" id="modernQuizContainer"></div>
+  </div>
+</section>
+
+<!-- ===== FINAL ASSESSMENT ===== -->
+<section class="module-section section-hidden" id="sectionAssessment">
+  <div class="container">
+    <div class="module-header" data-aos="fade-up">
+      <div class="module-icon">🏆</div>
+      <h2>Final Assessment</h2>
+      <p>20 questions covering both ancient and modern medicine. Aim for Gold!</p>
+    </div>
+    <div class="assessment-header" id="assessmentHeader">
+      <div class="assessment-timer" id="assessmentTimer">⏱️ 20:00</div>
+      <div class="assessment-counter" id="assessmentCounter">Question 1 / 20</div>
+    </div>
+    <div class="quiz-container" id="assessmentContainer"></div>
+  </div>
+</section>
+
+<!-- ===== AWARD CEREMONY ===== -->
+<section class="award-section section-hidden" id="sectionAward">
+  <div class="award-card" data-aos="zoom-in" data-aos-duration="800">
+    <div class="award-medal" id="awardMedal">🥇</div>
+    <h2 class="award-title" id="awardTitle">Gold Master!</h2>
+    <p class="award-subtitle" id="awardSubtitle">Outstanding achievement, explorer!</p>
+    <div class="award-scores">
+      <div class="award-score-item">
+        <div class="label">Ancient Quiz</div>
+        <div class="value text-gradient-ancient" id="awardAncient">0%</div>
+      </div>
+      <div class="award-score-item">
+        <div class="label">Modern Quiz</div>
+        <div class="value text-gradient-modern" id="awardModern">0%</div>
+      </div>
+      <div class="award-score-item">
+        <div class="label">Final Score</div>
+        <div class="value text-gradient-gold" id="awardFinal">0%</div>
+      </div>
+    </div>
+    <button class="btn btn-gold cert-btn" id="downloadCert">📜 Download Certificate</button>
+    <button class="btn btn-outline cert-btn" id="goFeedback" style="margin-left:0.5rem;">💬 Give Feedback</button>
+  </div>
+</section>
+
+<!-- ===== FEEDBACK ===== -->
+<section class="feedback-section section-hidden" id="sectionFeedback">
+  <div class="container">
+    <div class="module-header" data-aos="fade-up">
+      <div class="module-icon">💬</div>
+      <h2>Share Your Experience</h2>
+      <p>Your feedback helps us make this platform better!</p>
+    </div>
+    <div class="feedback-form" data-aos="fade-up" data-aos-delay="200">
+      <h3 style="text-align:center; margin-bottom:0.5rem;">How was your experience?</h3>
+      <div class="star-rating" id="starRating">
+        <button data-star="1">★</button>
+        <button data-star="2">★</button>
+        <button data-star="3">★</button>
+        <button data-star="4">★</button>
+        <button data-star="5">★</button>
+      </div>
+      <textarea class="feedback-textarea" id="feedbackText" placeholder="Tell us what you liked or what we can improve..."></textarea>
+      <button class="btn btn-primary" id="submitFeedback" style="width:100%;margin-top:1rem;justify-content:center;">
+        ✅ Submit Feedback
+      </button>
+      <div id="feedbackThanks" class="section-hidden" style="text-align:center;padding:2rem;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+        <h3>Thank you for your feedback!</h3>
+        <p style="color:var(--text-secondary);margin-top:0.5rem;">We appreciate your time.</p>
+        <button class="btn btn-outline" id="restartBtn" style="margin-top:1.5rem;">🔄 Start Over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHATBOT ===== -->
+<button class="chatbot-toggle" id="chatbotToggle" aria-label="Open chatbot">💬</button>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-header-title">
+      <span>🤖</span> MedLearn Assistant
+    </div>
+    <button class="chatbot-close" id="chatbotClose">✕</button>
+  </div>
+  <div class="chat-suggestions" id="chatSuggestions">
+    <button class="chat-suggestion" data-q="What is Ayurveda?">What is Ayurveda?</button>
+    <button class="chat-suggestion" data-q="How does AI help doctors?">AI in medicine?</button>
+    <button class="chat-suggestion" data-q="Who was Sushruta?">Who was Sushruta?</button>
+    <button class="chat-suggestion" data-q="How do I get a Gold award?">Gold award tips</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">Hi! 👋 I'm your MedLearn assistant. Ask me anything about ancient or modern medicine!</div>
+  </div>
+  <div class="chatbot-input-area">
+    <input class="chatbot-input" id="chatInput" type="text" placeholder="Type a question..." maxlength="200">
+    <button class="chatbot-send" id="chatSend">➤</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
